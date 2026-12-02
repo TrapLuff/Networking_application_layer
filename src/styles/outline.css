@@ -8,7 +8,7 @@
   padding: 6px 8px 6px 14px;
   border: 2px solid var(--color-border);
   border-radius: 16px;
-  background: var(--color-page);
+  background: var(--color-form);
 }
 
 .topic-form:focus-within {
@@ -22,8 +22,18 @@
   font: 600 15px / 1.5 "Segoe UI", Arial, sans-serif;
 }
 
+[data-theme="light"] .topic-input input::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
 .topic-button.MuiButton-root {
   padding-inline: 10px;
+}
+
+[data-theme="light"] .topic-button {
+  --color-disabled-text: #58616d;
+  --color-disabled-surface: #e3e7ed;
 }
 
 .connection-status,
@@ -89,7 +99,7 @@
 .outline-card-title {
   margin: 0;
   padding-inline-start: 9px;
-  border-inline-start: 2px solid var(--color-muted);
+  border-inline-start: 2px solid var(--color-card-marker);
   font-size: 18px;
   font-weight: 700;
   line-height: 1.2;

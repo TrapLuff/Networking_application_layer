@@ -6,9 +6,16 @@
   --color-border: #353535;
   --color-text: #fafafa;
   --color-muted: #b8b8b8;
-  --color-accent: #4777e1;
-  --color-accent-hover: #3866cd;
+  --color-action: #4777e1;
+  --color-action-hover: #3866cd;
   --color-on-accent: #fff;
+  --color-accent: var(--color-action);
+  --color-accent-text: var(--color-accent);
+  --color-focus: #fff;
+  --color-form: var(--color-page);
+  --color-card-marker: var(--color-muted);
+  --color-disabled-text: #979797;
+  --color-disabled-surface: #353535;
   --color-error: #ffb4a8;
   --color-error-surface: #2a2020;
   --color-error-border: #754941;
@@ -16,6 +23,24 @@
   font-family: "Segoe UI", Arial, sans-serif;
   background: var(--color-page);
   color: var(--color-text);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --color-page: #f9f9f9;
+  --color-workspace: #eaebec;
+  --color-card: #fff;
+  --color-border: #d7dade;
+  --color-text: #0b1721;
+  --color-muted: #555f6a;
+  --color-accent: #4b82ee;
+  --color-accent-text: #3267cb;
+  --color-focus: var(--color-accent-text);
+  --color-form: var(--color-card);
+  --color-card-marker: var(--color-border);
+  --color-error: #9b3024;
+  --color-error-surface: #fff3f1;
+  --color-error-border: #edbfb8;
 }
 
 *,
@@ -36,6 +61,7 @@ body {
 }
 
 .app-header,
+.header-actions,
 .session-actions {
   display: flex;
   align-items: center;
@@ -60,6 +86,11 @@ body {
   overflow-wrap: anywhere;
 }
 
+.header-actions {
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+
 .session-actions {
   gap: 12px;
 }
@@ -78,28 +109,32 @@ body {
   padding: 5px 16px;
   border-radius: 10px;
   color: var(--color-on-accent);
-  background: var(--color-accent);
+  background: var(--color-action);
   font: 700 15px / 1.2 "Segoe UI", Arial, sans-serif;
   letter-spacing: normal;
   text-transform: none;
 }
 
 .app-button.MuiButton-root:hover {
-  background: var(--color-accent-hover);
+  background: var(--color-action-hover);
 }
 
 .app-button.MuiButton-root.Mui-disabled {
-  color: #979797;
-  background: #353535;
+  color: var(--color-disabled-text);
+  background: var(--color-disabled-surface);
 }
 
 .app-button.Mui-focusVisible {
-  outline: 2px solid var(--color-on-accent);
+  outline: 2px solid var(--color-focus);
   outline-offset: 2px;
 }
 
 .session-button.MuiButton-root {
   min-width: 88px;
+}
+
+.theme-button.MuiButton-root {
+  min-width: 128px;
 }
 
 .session-loading {
